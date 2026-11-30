@@ -34,7 +34,7 @@
 第 3-4 天：
 
 - ADC + 定时器触发 + DMA 双缓冲，1 kHz 采样。
-- ADC1_IN0（PA0），TIM2 触发，DMA1 Channel1 搬运。
+- ADC1_IN0（PA0），TIM3_TRGO 触发（F103 的 ADC1 不支持 TIM2_TRGO；TIM2_CC2 默认映射会占用 PA1），DMA1 Channel1 搬运。
 - 把原始值换算成毫伏，打印最小/最大/平均值。
 - 用逻辑分析仪看定时器触发和 DMA 波形。
 

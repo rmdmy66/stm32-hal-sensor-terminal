@@ -112,6 +112,7 @@ AA 55 00 01 01 B1 90 0D 0A
 | 模拟量输入 | ADC1_IN0 | `PA0` | 电位器输出，输入不得超过 3.3 V |
 | 状态指示 | GPIO | `PC13` | 板载 LED，低电平点亮 |
 | 用户按键 | GPIO | `PA1` | 内部上拉，按下接地 |
+| 频率测试点 | TIM3_CH1 | `PA6` | 1 kHz 方波，接逻辑分析仪；与 SPI1_MISO 冲突 |
 
 接线和供电注意事项见 [`hardware/wiring.md`](hardware/wiring.md)，物料清单见 [`docs/BOM.md`](docs/BOM.md)。
 
@@ -200,6 +201,7 @@ powershell -ExecutionPolicy Bypass -File test/check_c.ps1
 
 ## 文档
 
+- [`docs/week1.md`](docs/week1.md)：第 1 周实验手册，UART DMA + IDLE、ADC + TIM + DMA、I2C SHT30
 - [`docs/protocol.md`](docs/protocol.md)：帧格式、CRC16、命令字和数据负载定义
 - [`docs/BOM.md`](docs/BOM.md)：物料清单、预算和引脚规划
 - [`hardware/wiring.md`](hardware/wiring.md)：ST-Link、USB-TTL、I2C、ADC 接线说明
