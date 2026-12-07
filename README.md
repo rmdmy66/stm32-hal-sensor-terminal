@@ -202,6 +202,9 @@ powershell -ExecutionPolicy Bypass -File test/check_c.ps1
 ## 文档
 
 - [`docs/week1.md`](docs/week1.md)：第 1 周实验手册，UART DMA + IDLE、ADC + TIM + DMA、I2C SHT30
+- [`docs/week2.md`](docs/week2.md)：第 2 周实验手册，FreeRTOS 任务拆分、串口协议与 Python 上位机
+- [`docs/week3.md`](docs/week3.md)：第 3 周实验手册，看门狗、参数保存、故障测试与交付
+- [`docs/git_github_guide.md`](docs/git_github_guide.md)：已有仓库的提交和推送步骤
 - [`docs/protocol.md`](docs/protocol.md)：帧格式、CRC16、命令字和数据负载定义
 - [`docs/BOM.md`](docs/BOM.md)：物料清单、预算和引脚规划
 - [`hardware/wiring.md`](hardware/wiring.md)：ST-Link、USB-TTL、I2C、ADC 接线说明

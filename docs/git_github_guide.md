@@ -2,18 +2,7 @@
 
 ## 1. 当前仓库状态
 
-本项目已经完成：
-
-- `git init -b main`
-- 配置 `.gitignore`，忽略构建产物、CubeIDE 临时文件、Python 缓存和本地密钥
-- `git add .`，当前文件已进入暂存区
-
-还差：
-
-- 配置提交身份
-- 创建第一次提交
-- 在 GitHub 创建远程仓库
-- 关联 `origin` 并推送
+本地 `main` 已跟踪 `origin/main`，远程仓库是 [rmdmy66/stm32-hal-sensor-terminal](https://github.com/rmdmy66/stm32-hal-sensor-terminal)。日常发布从 [第 7 节](#7-更新已有的-github-仓库) 开始。第 2–6 节供在另一台电脑配置身份或新建仓库时参考。
 
 ## 2. 一次性配置提交身份
 
@@ -129,25 +118,61 @@ gh auth login
 gh repo create stm32-f103-sensor-terminal --public --source=. --remote=origin --push
 ```
 
-## 7. 每天的工作流
+## 7. 更新已有的 GitHub 仓库
 
-写代码前：
+### 7.1 提交第二周工程和第三周手册
+
+在 PowerShell 切到仓库根目录，检查分支和改动。此处的命令针对 `main` 分支。
 
 ```powershell
-git pull
+Set-Location "D:\mcu+freertos项目"
+git status --short --branch
+git remote -v
+git diff -- docs/week2.md
 ```
 
-写完一个可运行的小功能后：
+先保存第二周工程。新目录在暂存后才能用 `git diff --cached` 检查。源码、`.ioc`、CubeIDE 工程配置、链接脚本和工程依赖都应出现在提交里。当前 `.gitignore` 会过滤 `Debug/`、`.settings/`、`.mxproject` 和常见构建产物。
 
 ```powershell
-git status
+git add -- docs/week2.md project/sensor_terminal_week2
+git diff --cached --stat
+git diff --cached --name-only
+git commit -m "feat: add week 2 FreeRTOS sensor terminal"
+```
+
+再提交第三周手册、Git 指南和 README 入口。
+
+```powershell
+git add -- README.md docs/week3.md docs/git_github_guide.md
+git diff --cached --stat
+git diff --cached --check
+git commit -m "docs: add week 3 reliability lab"
+git push origin main
+```
+
+`git add` 选择下次提交要包含的文件，`git commit` 将这批改动保存为本地版本，`git push` 把本地提交上传到 GitHub。上传后在仓库首页切到 `main`，打开 **Commits** 检查两条提交，再从 README 点进第三周手册。
+
+### 7.2 日常更新
+
+开始修改前，先确认工作区状态，再同步最新提交。
+
+```powershell
+git status --short
+git pull --ff-only
+```
+
+完成一个可验证的小功能后，提交并推送。
+
+```powershell
+git status --short
 git diff
-git add .
-git commit -m "feat: add USART1 DMA IDLE receiver"
+git add -- 你这次修改的文件路径
+git diff --cached --stat
+git commit -m "feat: monitor task progress with independent watchdog"
 git push
 ```
 
-不要攒很多天的改动一次提交。每完成一个能验收的小步骤就提交一次。
+把 `git add` 后的路径和提交信息换成这次的改动。如果推送报 `non-fast-forward`，先把本地改动提交好，参照 [常见问题](#rejected-non-fast-forward) 同步远程提交，解决冲突后再推送。
 
 ## 8. 分支工作流（可选）
 
